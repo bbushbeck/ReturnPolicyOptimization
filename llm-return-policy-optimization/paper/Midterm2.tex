@@ -1,0 +1,81 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,english]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\selectlanguage{spanish}
+\begin{document}
+\title{Optimización del contexto de LLMs mediante Knapsack adaptativo para devoluciones}
+\author{\IEEEauthorblockN{María Fernanda Espinosa Vásquez, Hugo Guajardo González,\\ José Ricardo Alfaro Montelongo y María Fernanda García Bushbeck}\IEEEauthorblockA{TC2038.603, Tecnológico de Monterrey, Equipo 2}}
+\maketitle
+\begin{abstract}
+Este trabajo estudia la selección de políticas para evaluar devoluciones mediante modelos de lenguaje. Se implementa Knapsack 0/1, relevancia BM25 independiente de las respuestas de referencia y selección adaptativa de grupos de reglas dependientes. En un banco sintético textual de 200 consultas de prueba, el selector adaptativo reduce el costo léxico de 585 a 285.87 unidades promedio (51.13\%) con 100\% de cobertura de reglas requeridas. Las comparaciones incluyen manual completo, Top-k, Greedy y Knapsack fijo; se evalúan determinismo, escalabilidad y ablación de dependencias. En 180 inferencias locales con Qwen2.5:3B (12 casos y tres repeticiones por método), el adaptativo reduce 41.48\% los tokens de entrada y obtiene 50.00\% de exactitud frente a 41.67\% del manual. La completitud de citas es 78.24\%; no se satisfacen todos los umbrales de calidad y ahorro. Los resultados distinguen cobertura determinista y calidad generativa.
+\end{abstract}
+\begin{IEEEkeywords}LLM, Knapsack, BM25, programación dinámica, dependencias, reproducibilidad.\end{IEEEkeywords}
+\section{Problema y objetivos}
+Los sistemas RAG recuperan evidencia externa para condicionar respuestas de modelos de lenguaje \cite{rag}. En comercio electrónico, las políticas de devolución contienen plazos, comprobantes y excepciones que deben considerarse conjuntamente. Enviar todo el manual incrementa el contexto; excluir reglas esenciales puede cambiar la decisión. Nuestro objetivo es disminuir recursos sin sacrificar la calidad, mediante optimización combinatoria y no únicamente integración de un LLM.
+La arquitectura utiliza una solicitud y una política versionada, calcula costos y relevancia, selecciona fragmentos, y entrega el contexto a un modelo que devuelve una etiqueta (APPROVE, REJECT, REVIEW o INSUFFICIENT\_CONTEXT), citas y justificación. Los objetivos iniciales del Midterm 1 son ahorro real de tokens $\geq50\%$, pérdida de exactitud $\leq2$ puntos porcentuales, completitud $\geq95\%$ y cobertura completa de excepciones. Los resultados de selección no verifican por sí solos estas metas de generación.
+\section{M1: modelo y algoritmo}
+Sean $n$ reglas con costos enteros positivos $c_i$, relevancias no negativas $r_i$, presupuesto $B$ y decisión binaria $x_i$. La formulación clásica de Knapsack 0/1 \cite{knapsack} es
+\begin{equation}\max_x\sum_i r_i x_i\quad\text{s.a.}\quad\sum_i c_i x_i\leq B,\;x_i\in\{0,1\}.\end{equation}
+Sea $F[i,b]$ la relevancia máxima de las primeras $i$ reglas que caben en $b$ unidades. Con $F[0,b]=0$, la recurrencia es
+\begin{equation}F[i,b]=\begin{cases}F[i-1,b],&c_i>b,\\\max\{F[i-1,b],F[i-1,b-c_i]+r_i\},&c_i\leq b.\end{cases}\end{equation}
+Se reconstruye la solución recorriendo la tabla desde $F[n,B]$ hacia el origen. Por inducción, una solución óptima excluye o incluye la regla actual y la recurrencia considera ambos casos; por tanto, el óptimo es exacto para costos discretos y utilidad aditiva. El desempate conserva la solución anterior. La complejidad temporal y espacial con reconstrucción es $O(nB)$; únicamente el valor óptimo requiere $O(B)$ de memoria. El algoritmo es pseudopolinomial y no utiliza HPC.
+\section{M2: robustez y evaluación}
+El primer avance utilizó ocho reglas, diez consultas y 30 repeticiones por consulta; reportó 64.28\% de reducción de costos sintéticos y cobertura completa bajo un oráculo que asignaba relevancia alta a las reglas conocidas como necesarias. Esta prueba verifica el selector, pero la información del oráculo limita su validez como recuperación independiente. En la etapa final se reemplazó por relevancia BM25 calculada solamente a partir del texto de la consulta y la política \cite{bm25}.
+\section{M3: asignación adaptativa}
+\subsection{Relevancia y dependencias}
+BM25 se calcula con $k_1=1.2$, $b=0.75$, y puntuaciones multiplicadas por 1000 y redondeadas a enteros. El costo local corresponde al conteo de palabras y puntuación del fragmento serializado. Es una aproximación léxica, no un tokenizador específico del LLM. Se agrupan en paquetes disjuntos las reglas de plazo, recibo, método de reembolso e intercambio, y las reglas de venta final y daños. Seleccionar un miembro implica enviar todos los miembros del paquete. Esto garantiza las dependencias declaradas, pero impone restricciones adicionales y no resuelve de manera exacta grafos de precedencia arbitrarios.
+\subsection{Optimización de mínimo costo}
+Para $m$ paquetes, con costos y relevancias aditivos, se busca
+\begin{equation}\min_x\sum_i c_ix_i\quad\text{s.a.}\quad\sum_i r_ix_i\geq R(q),\quad x_i\leq x_k\;(i,k)\in D.\end{equation}
+Se usa $R(q)=\lceil\alpha\sum_i r_i\rceil$ como umbral sustituto de relevancia. El procedimiento es:
+\begin{enumerate}
+\item Calcular costos y BM25; agregar cada paquete.
+\item Llenar la tabla DP hasta el costo total $T$.
+\item Encontrar el menor $b$ tal que $F[m,b]\geq R(q)$.
+\item Reconstruir paquetes y expandir reglas. Si no hay señal BM25, devolver el manual completo.
+\end{enumerate}
+La optimalidad de la recurrencia implica mínimo costo para el umbral en el espacio de paquetes. Tiempo y espacio del selector son $O(mT+n)$. El presupuesto varía por consulta y puede exceder el límite fijo del método de comparación. No se garantiza calidad semántica únicamente por maximizar BM25.
+\section{M4: metodología experimental}
+Se construyó una política textual sintética de 16 reglas y 12 escenarios: devoluciones estándar, tardías, sin recibo, ventas finales, daños, garantías, cambios, artículos usados, reembolsos, embalajes dañados y bienes digitales. Las etiquetas y reglas requeridas se establecen según el texto de política. El conjunto de desarrollo contiene 48 consultas (semilla 42) y el de prueba 200 (semilla 43); ambos reutilizan familias de plantillas, de modo que no representan casos humanos independientes. Se seleccionó $\alpha=0.75$ en desarrollo como el menor costo medio entre nueve umbrales que satisfacen cobertura $\geq95\%$ y excepciones completas. Las referencias no se proporcionan al algoritmo durante la selección.
+Se comparó el manual completo, Top-k por relevancia, Greedy por cociente relevancia/costo, Knapsack fijo y adaptativo. Los tres selectores fijos usan $B=292$, aproximadamente la mitad del costo de política. Todas las consultas y relevancias son idénticas; el manual no tiene restricción y el adaptativo utiliza su propio umbral. Se repite tres veces cada selección (3000 ejecuciones). Se mide tiempo del selector con \texttt{perf\_counter}, memoria de asignaciones Python con \texttt{tracemalloc} en una ejecución separada y cobertura de evidencia. No se incluye tiempo de inferencia ni cálculo BM25 en el tiempo del selector.
+\subsection{Métricas}
+Para reglas seleccionadas $S_j$ y requeridas $G_j$ se calcula $C=\frac{1}{N}\sum_j\frac{|S_j\cap G_j|}{|G_j|}$. La evidencia completa exige $G_j\subseteq S_j$; la cobertura de excepciones mide esta condición en casos de venta final dañada. El ahorro se calcula como $100(1-\sum_j T_j^{opt}/\sum_j T_j^{base})$. Se mide consistencia del selector comparando el conjunto ordenado contra la primera ejecución.
+Para generación se fija el mismo modelo local (identificador, digest y versión de Ollama), prompt, temperatura 0, top-p 1, semilla 42 y límite de 128 tokens de salida; se registran respuestas crudas, tokens de entrada y salida reportados, latencia y exactitud de etiqueta. Se compara cobertura de citas con $G_j$, citas no respaldadas por el contexto y acuerdo modal de decisiones y citas. La corrección semántica de la justificación requiere revisión humana; la temperatura cero no garantiza determinismo. El costo de API local es cero, sin contabilizar energía ni hardware. El enfoque sigue principios de evaluación multidimensional \cite{helm}.
+\section{Resultados}
+\begin{table}[htbp]\centering\caption{Benchmark sintético del selector (200 casos)}\label{tab:results}
+\begin{tabular}{lrrrr}\toprule Método&Unid.&Ahorro& Cobert.&Excep.\\\midrule
+Manual&585.0&0.0\%&100.0\%&100.0\%\\
+Top-k&279.4&52.25\%&98.50\%&76.47\%\\
+Greedy&283.0&51.63\%&96.00\%&76.47\%\\
+Knapsack&285.1&51.26\%&99.33\%&76.47\%\\
+Adaptativo&285.9&51.13\%&100.0\%&100.0\%\\\bottomrule\end{tabular}
+\end{table}
+El método adaptativo satisface los objetivos sustitutos de costo y cobertura dentro del banco sintético. El selector mantuvo 100\% de consistencia en las tres repeticiones para todos los métodos. Las heurísticas consumen ligeramente menos contexto, pero omiten reglas de excepción. La selección adaptativa no prueba superioridad universal. En la ablación con el mismo umbral, sin grupos se obtiene cobertura 95.83\%, excepciones 76.47\% y 254.25 unidades; con grupos se alcanzan 100\%, 100\% y 285.87 unidades respectivamente. El incremento medio de 31.62 unidades preserva evidencia en este conjunto.
+\begin{table}[htbp]\centering\caption{Costos del selector; excluye BM25 e inferencia}\begin{tabular}{lrr}\toprule Método&Tiempo medio (ms)&Pico (KiB)\\\midrule Manual&0.0005&0.0\\Top-k&0.0072&0.81\\Greedy&0.0066&0.83\\Knapsack&0.5664&99.90\\Adaptativo&0.6145&171.92\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=\columnwidth]{../poster/scaling.pdf}\caption{Escalabilidad de selectores fijos; presupuesto 1024.}\end{figure}
+En las pruebas de escalabilidad, se variaron $n\in\{16,32,64,128,256\}$ y $B\in\{128,256,512,1024\}$ con tres ensayos por configuración. Para 256 reglas y presupuesto 1024, Knapsack tomó 34.87 ms y aproximadamente 4.2 MiB; las heurísticas fueron más rápidas. En el barrido de presupuesto sobre el banco textual, Knapsack logró cobertura de 92.67\% a $B=146$, 99.33\% a $B=292$ y 100\% a $B=438$. Los tiempos dependen del equipo. El banco textual y las instancias de escalabilidad son sintéticos.
+\subsection{Evaluación de generación}
+\textbf{Entorno de inferencia:} Windows, Intel Core i5-10300H (2.50 GHz), NVIDIA GeForce GTX 1650, Intel UHD Graphics y 24 GB RAM. No se registró el reparto CPU/GPU ni la memoria del LLM. El benchmark sintético del selector se ejecutó en Python 3.13.5 sobre Linux x86\_64; su hardware no está registrado.
+\input{llm_results.tex}
+\begin{table}[htbp]\centering\caption{Diagnóstico de inferencia (36 respuestas por método)}
+\begin{tabular}{lrrrr}\toprule Método & Aciertos & Invál. & Acuerdo & Tiempo (s)\\\midrule
+Manual & 15 & 5 & 97.22\% & 3.694\\
+Top-k & 21 & 0 & 100.00\% & 3.882\\
+Greedy & 18 & 2 & 97.22\% & 3.937\\
+Knapsack & 20 & 0 & 97.22\% & 3.696\\
+Adaptativo & 18 & 2 & 97.22\% & 3.731\\\bottomrule\end{tabular}\end{table}
+En las trazas, las nueve respuestas inválidas finalizaron por longitud a 128 tokens. Las 45 inferencias de los tres casos con etiqueta APPROVE no emitieron dicha etiqueta. En T001 (venta final dañada), el adaptativo proporcionó R03, R04 y R05; el modelo decidió REVIEW correctamente, pero solo citó R03 y R05 en las tres repeticiones. El 0\% de excepciones completamente citadas corresponde a ese único caso, no a ausencia de evidencia. El acuerdo modal contabiliza INVALID como categoría y no implica exactitud. No hubo citas con identificadores ausentes del contexto; esto no prueba corrección semántica. Los tiempos no muestran una mejora clara de latencia. Las repeticiones no son observaciones independientes.
+
+\section{Limitaciones y conclusiones}
+La contribución es la selección con presupuesto adaptativo y dependencias conservadoras sobre una relevancia independiente de las referencias, con una solución exacta dentro del modelo de paquetes. El umbral BM25 no representa una garantía de calidad; los escenarios reutilizados, el pequeño manual sintético y el conteo léxico limitan la generalización. En la muestra con LLM se cumple la meta relativa de exactitud (+8.33 pp) y la cobertura de evidencia (100\%), pero el ahorro real (41.48\%), la completitud de citas (78.24\%) y las citas completas de excepciones (0\%) no alcanzan los umbrales. Top-k presenta la mayor exactitud y Knapsack fijo la mayor completitud de citas; no se demuestra superioridad general del adaptativo ni calidad suficiente para producción. La tasa absoluta de aciertos es baja. Se requiere validar justificaciones y políticas comerciales reales. El benchmark y las pruebas permiten distinguir determinismo del selector de variabilidad generativa. La hipótesis sobre el ahorro inferior al 50\% es que el prompt contiene instrucciones fijas no optimizadas, los costos léxicos aproximan los tokens reales y la agrupación retiene reglas vinculadas. No se aislaron estos factores; los bancos de prueba difieren. Las mejoras futuras incluyen tokenización específica del modelo, dependencias no disjuntas, evaluación de políticas extensas y verificación humana de justificaciones.
+\section{Reproducibilidad}
+Repositorio: \url{https://github.com/bbushbeck/ReturnPolicyOptimization}. Se conservan los experimentos originales, y se agregan scripts \texttt{final\_benchmark.py}, \texttt{final\_ablation.py}, \texttt{final\_scalability.py} y \texttt{llm\_evaluation.py}; los resultados y la configuración se guardan en CSV y JSON. Once pruebas unitarias verifican optimalidad, dependencias, determinismo y que la selección no use etiquetas de referencia. Las 180 trazas de Ollama, configuración, digest del modelo y métricas por ejecución se incluyen en \texttt{results/llm\_final/}. Se verificaron las 180 combinaciones únicas y la coincidencia de las métricas principales con las trazas.
+\begin{thebibliography}{4}
+\bibitem{rag} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' NeurIPS, 2020.
+\bibitem{knapsack} H. Kellerer, U. Pferschy, and D. Pisinger, \textit{Knapsack Problems}. Springer, 2004.
+\bibitem{bm25} S. Robertson and H. Zaragoza, ``The Probabilistic Relevance Framework: BM25 and Beyond,'' FnT IR, 2009.
+\bibitem{helm} P. Liang et al., ``Holistic Evaluation of Language Models,'' TMLR, 2023.
+\end{thebibliography}
+\end{document}

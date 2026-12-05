@@ -1,0 +1,17 @@
+Qwen2.5:3B (Ollama 0.40.19), 12 casos sintéticos, 5 métodos y 3 repeticiones (180 inferencias). Temperatura 0, top-p 1, semilla 42, máximo 128 tokens de salida y ventana 4096.
+
+\textbf{Hardware (inferencia):} Intel Core i5-10300H (2.50 GHz), NVIDIA GeForce GTX 1650 y 24 GB de RAM (Windows).
+\begin{center}\begin{tabular}{lrrrrr}\toprule Método & Entrada & Salida & Ahorro & Exact. & Citas \\\midrule
+Manual &739.7&77.1&0.00\%&41.67\%&68.98\%\\
+Top-k &419.1&70.6&43.34\%&58.33\%&77.78\%\\
+Greedy &418.9&72.1&43.36\%&50.00\%&72.22\%\\
+Knapsack fijo &424.7&66.3&42.59\%&55.56\%&91.67\%\\
+Adaptativo &432.8&74.3&41.48\%&50.00\%&78.24\%\\\bottomrule\end{tabular}\end{center}
+Entrada y salida en tokens medios. Ahorro de entrada frente al manual.
+\begin{center}\begin{tabular}{lrrr}\toprule Método & Decisión & Decisión + citas & Latencia \\\midrule
+Manual &97.22\%&97.22\%&3.69 s\\
+Top-k &100.00\%&100.00\%&3.88 s\\
+Greedy &97.22\%&97.22\%&3.94 s\\
+Knapsack fijo &97.22\%&97.22\%&3.70 s\\
+Adaptativo &97.22\%&94.44\%&3.73 s\\\bottomrule\end{tabular}\end{center}
+Acuerdo modal por caso; latencia media por llamada al LLM. Tarifa de API local: 0 USD. No se midió memoria del LLM ni reparto CPU/GPU.

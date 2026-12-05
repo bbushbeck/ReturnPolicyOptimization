@@ -1,0 +1,6 @@
+method,cases,mean_context_units,reduction_pct,mean_coverage_pct,all_evidence_pct,exception_coverage_pct,selection_consistency_pct,mean_selector_ms,mean_peak_kib
+baseline,200,585,0.0,100.0,100,100,100,0.0005,0.0
+top_k,200,279.36,52.246,98.5,95.5,76.471,100,0.0072,0.809
+greedy,200,282.985,51.626,96.0,93.0,76.471,100,0.0066,0.83
+knapsack,200,285.14,51.258,99.333,98.0,76.471,100,0.5664,99.903
+adaptive,200,285.87,51.133,100.0,100,100,100,0.6145,171.918

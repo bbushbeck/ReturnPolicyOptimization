@@ -1,0 +1,16 @@
+{
+  "policy": "synthetic textual policy v1",
+  "cost": "lexical tokens (word/punctuation count); NOT model tokens",
+  "full_context_units": 585,
+  "fixed_budget": 292,
+  "adaptive_ratio": 0.75,
+  "dev_seed": 42,
+  "test_seed": 43,
+  "dev_cases": 48,
+  "test_cases": 200,
+  "repetitions": 3,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "policy_sha256": "5a6de7df2633762dc5b752f497f92031a7f8338f0959dc7d67929cb937fd5c8c",
+  "note": "Templated synthetic requests, not independent human-labeled examples. Coverage is not LLM accuracy. Adaptive can exceed fixed budget."
+}

@@ -1,0 +1,9 @@
+Qwen2.5:3B (Ollama 0.40.19), 12 casos sintéticos, 5 métodos y 3 repeticiones (180 inferencias). Temperatura 0, top-p 1, semilla 42, máximo 128 tokens de salida y ventana 4096. Se cuentan tokens del prompt completo reportados por Ollama.
+\begin{center}\begin{tabular}{lrrrr}\toprule Método & Tokens & Ahorro & Exact. & Citas \\\midrule
+Manual & 739.7 & 0.0\% & 41.7\% & 69.0\% \\
+Top-k & 419.1 & 43.3\% & 58.3\% & 77.8\% \\
+Greedy & 418.9 & 43.4\% & 50.0\% & 72.2\% \\
+Knapsack & 424.7 & 42.6\% & 55.6\% & 91.7\% \\
+Adaptativo & 432.8 & 41.5\% & 50.0\% & 78.2\% \\
+\bottomrule\end{tabular}\end{center}
+Adaptativo: evidencia 100\%, acuerdo modal de decisión 97.22\%, acuerdo conjunto de decisión y citas 94.44\%, latencia media 3.73 s (manual: 3.69 s). Excepciones con todas las citas: 0\% (un caso, tres repeticiones). Tarifa local de API: 0 USD; energía y consumo de hardware no medidos.

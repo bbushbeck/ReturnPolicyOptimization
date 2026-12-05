@@ -1,0 +1,6 @@
+method,cases,runs,mean_prompt_tokens,mean_output_tokens,prompt_savings_pct,accuracy_pct,accuracy_delta_pp,citation_completeness_pct,evidence_coverage_pct,exception_citations_pct,decision_agreement_pct,decision_citation_agreement_pct,unsupported_citation_rate_pct,mean_wall_seconds,api_cost_usd
+baseline,12,36,739.667,77.111,0.0,41.667,0.0,68.981,100.0,0,97.222,97.222,0,3.694,0
+top_k,12,36,419.083,70.639,43.342,58.333,16.667,77.778,100.0,100,100.0,100.0,0,3.882,0
+greedy,12,36,418.917,72.056,43.364,50.0,8.333,72.222,91.667,100,97.222,97.222,0,3.937,0
+knapsack,12,36,424.667,66.25,42.587,55.556,13.889,91.667,100.0,100,97.222,97.222,0,3.696,0
+adaptive,12,36,432.833,74.306,41.483,50.0,8.333,78.241,100.0,0,97.222,94.444,0,3.731,0

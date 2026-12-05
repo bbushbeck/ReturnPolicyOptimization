@@ -1,0 +1,66 @@
+{
+  "R01": [
+    "Return window",
+    "Standard unused physical items may be returned within 30 days of delivery. Requests after 30 days are rejected under the standard return policy; warranty and defective delivery claims are separate."
+  ],
+  "R02": [
+    "Receipt requirement",
+    "A standard return or exchange within the return window requires a receipt or verified order record. If neither receipt nor order record is available, send the request for manual review."
+  ],
+  "R03": [
+    "Final sale",
+    "Final-sale and clearance items are not eligible for a change-of-mind return. A defective or damaged final-sale item is an exception; apply the damaged final-sale rule."
+  ],
+  "R04": [
+    "Damaged final-sale exception",
+    "A final-sale item delivered damaged or defective must be sent for manual review, not automatically rejected. Apply this exception together with the final-sale and damaged-product rules."
+  ],
+  "R05": [
+    "Damaged product",
+    "A product that arrives damaged or defective is sent to manual review for evidence and replacement options, regardless of the normal return window. Do not automatically approve a refund."
+  ],
+  "R06": [
+    "Refund method",
+    "Approved standard returns are refunded to the original payment method. A request for refund to the original payment method may be approved only when the standard return eligibility and receipt requirements are met."
+  ],
+  "R07": [
+    "Warranty policy",
+    "A request for repair of a defective product under an active warranty must be referred to manual review by the warranty team. Warranty claims are not automatic standard refunds."
+  ],
+  "R08": [
+    "Exchange procedure",
+    "An unused item requested for exchange within the return window with a valid receipt is eligible for approval, subject to the standard return window and receipt requirements."
+  ],
+  "R09": [
+    "Used item exclusion",
+    "Used or visibly worn items are not eligible for standard change-of-mind returns, even if the receipt is available and the request is within the normal period."
+  ],
+  "R10": [
+    "Shipping packaging",
+    "If shipping packaging is damaged and the item condition is uncertain, refer the request to manual review; record packaging photographs and the shipment details. Do not automatically approve."
+  ],
+  "R11": [
+    "Gift returns",
+    "Gift recipients may provide a gift receipt. Approved gift refunds are issued as store credit; if no gift receipt is available, contact customer support to verify the original order."
+  ],
+  "R12": [
+    "Digital goods",
+    "Downloaded digital products and redeemed software activation codes cannot be returned after activation, except when mandatory consumer rights or an approved technical defect claim applies."
+  ],
+  "R13": [
+    "Order cancellation",
+    "An unshipped order can be cancelled through the order portal. Shipped orders cannot be cancelled and must instead follow the applicable product return procedure."
+  ],
+  "R14": [
+    "Inspection and packaging",
+    "For approved returns, warehouse staff inspect the product and accessories on arrival. Customers should protect the goods in suitable packaging and include the authorization number."
+  ],
+  "R15": [
+    "Refund processing",
+    "After an approved return is inspected, processing typically takes five business days. Bank settlement time varies by payment provider; customer support can check the processing status."
+  ],
+  "R16": [
+    "Data privacy",
+    "Customer support must not request full payment card numbers or passwords. Retain only necessary transaction records according to the company privacy and retention procedure."
+  ]
+}

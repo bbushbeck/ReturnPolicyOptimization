@@ -1,0 +1,2404 @@
+{
+  "development": [
+    {
+      "id": "D001",
+      "query": "Order D-001. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "D002",
+      "query": "Order D-002. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "D003",
+      "query": "Order D-003. Return an unused physical item after 30 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D004",
+      "query": "Order D-004. Damaged shipping packaging and uncertain item condition; what should support decide?",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "D005",
+      "query": "Order D-005. Request refund to original payment method, unopened item, verified order, delivered 20 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "D006",
+      "query": "Order D-006. Standard return with receipt, unused, 19 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "D007",
+      "query": "Order D-007. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "D008",
+      "query": "Order D-008. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "D009",
+      "query": "Order D-009. Return an unused physical item after 3 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D010",
+      "query": "Order D-010. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "D011",
+      "query": "Order D-011. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "D012",
+      "query": "Order D-012. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "D013",
+      "query": "Order D-013. Exchange an unused item delivered 12 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "D014",
+      "query": "Order D-014. Unused product delivered 22 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D015",
+      "query": "Order D-015. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "D016",
+      "query": "Order D-016. Standard return with receipt, unused, 3 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "D017",
+      "query": "Order D-017. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "D018",
+      "query": "Order D-018. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "D019",
+      "query": "Order D-019. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "D020",
+      "query": "Order D-020. Exchange an unused item delivered 23 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "D021",
+      "query": "Order D-021. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "D022",
+      "query": "Order D-022. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "D023",
+      "query": "Order D-023. I have a receipt and want to return an unused purchase delivered 26 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D024",
+      "query": "Order D-024. Standard return of unused item, receipt available, delivered 35 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "D025",
+      "query": "Order D-025. Used item, no defect, customer requests a change-of-mind return.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "D026",
+      "query": "Order D-026. Damaged shipping packaging and uncertain item condition; what should support decide?",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "D027",
+      "query": "Order D-027. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "D028",
+      "query": "Order D-028. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "D029",
+      "query": "Order D-029. Standard return, product unopened, order record verified, 5 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D030",
+      "query": "Order D-030. I want an exchange, not a refund; unused item, verified order, 18 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "D031",
+      "query": "Order D-031. My clearance final-sale purchase was delivered broken. What is the decision?",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "D032",
+      "query": "Order D-032. My warranty is active and I want the warranty team to repair the product.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "D033",
+      "query": "Order D-033. Standard return of unused item, receipt available, delivered 45 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "D034",
+      "query": "Order D-034. Return unused physical item after 17 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D035",
+      "query": "Order D-035. Original payment refund for unused item within 25 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "D036",
+      "query": "Order D-036. Return unused physical item after 5 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D037",
+      "query": "Order D-037. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "D038",
+      "query": "Order D-038. Can I return a purchase after 35 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "D039",
+      "query": "Order D-039. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "D040",
+      "query": "Order D-040. Damaged shipping packaging and uncertain item condition; what should support decide?",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "D041",
+      "query": "Order D-041. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "D042",
+      "query": "Order D-042. Used item, no defect, customer requests a change-of-mind return.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "D043",
+      "query": "Order D-043. I lost the receipt and cannot verify my order; standard return within 29 days.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "D044",
+      "query": "Order D-044. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "D045",
+      "query": "Order D-045. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "D046",
+      "query": "Order D-046. Standard return of unused item, receipt available, delivered 60 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "D047",
+      "query": "Order D-047. Exchange procedure for unopened purchase with valid receipt within 24 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "D048",
+      "query": "Order D-048. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    }
+  ],
+  "test": [
+    {
+      "id": "T001",
+      "query": "Order T-001. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T002",
+      "query": "Order T-002. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T003",
+      "query": "Order T-003. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T004",
+      "query": "Order T-004. Request repair of a defective product under active warranty.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T005",
+      "query": "Order T-005. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T006",
+      "query": "Order T-006. Final sale, unused and intact, requesting a change-of-mind return.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T007",
+      "query": "Order T-007. Standard return, product unopened, order record verified, 15 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T008",
+      "query": "Order T-008. Can I return a purchase after 59 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T009",
+      "query": "Order T-009. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T010",
+      "query": "Order T-010. Used item, no defect, customer requests a change-of-mind return.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T011",
+      "query": "Order T-011. Standard return, product unopened, order record verified, 20 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T012",
+      "query": "Order T-012. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T013",
+      "query": "Order T-013. Return window question: physical item delivered 44 days ago, unused.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T014",
+      "query": "Order T-014. Unused product delivered 30 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T015",
+      "query": "Order T-015. Standard return of unused item, receipt available, delivered 83 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T016",
+      "query": "Order T-016. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T017",
+      "query": "Order T-017. Unused product delivered 21 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T018",
+      "query": "Order T-018. Standard return with receipt, unused, 23 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T019",
+      "query": "Order T-019. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T020",
+      "query": "Order T-020. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T021",
+      "query": "Order T-021. Standard return of unused item, receipt available, delivered 64 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T022",
+      "query": "Order T-022. I want an exchange, not a refund; unused item, verified order, 9 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T023",
+      "query": "Order T-023. I redeemed the software activation code and changed my mind.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T024",
+      "query": "Order T-024. Can I return a purchase after 52 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T025",
+      "query": "Order T-025. Request refund to original payment method, unopened item, verified order, delivered 15 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T026",
+      "query": "Order T-026. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T027",
+      "query": "Order T-027. My warranty is active and I want the warranty team to repair the product.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T028",
+      "query": "Order T-028. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T029",
+      "query": "Order T-029. Exchange procedure for unopened purchase with valid receipt within 26 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T030",
+      "query": "Order T-030. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T031",
+      "query": "Order T-031. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T032",
+      "query": "Order T-032. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T033",
+      "query": "Order T-033. My warranty is active and I want the warranty team to repair the product.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T034",
+      "query": "Order T-034. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T035",
+      "query": "Order T-035. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T036",
+      "query": "Order T-036. Can I return a purchase after 42 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T037",
+      "query": "Order T-037. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T038",
+      "query": "Order T-038. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T039",
+      "query": "Order T-039. Exchange procedure for unopened purchase with valid receipt within 23 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T040",
+      "query": "Order T-040. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T041",
+      "query": "Order T-041. I lost the receipt and cannot verify my order; standard return within 30 days.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T042",
+      "query": "Order T-042. Can I return a purchase after 62 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T043",
+      "query": "Order T-043. Exchange an unused item delivered 30 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T044",
+      "query": "Order T-044. Return an unused physical item after 9 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T045",
+      "query": "Order T-045. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T046",
+      "query": "Order T-046. Original payment refund for unused item within 12 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T047",
+      "query": "Order T-047. Request refund to original payment method, unopened item, verified order, delivered 27 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T048",
+      "query": "Order T-048. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T049",
+      "query": "Order T-049. Standard return, product unopened, order record verified, 4 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T050",
+      "query": "Order T-050. Can I return a purchase after 64 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T051",
+      "query": "Order T-051. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T052",
+      "query": "Order T-052. I redeemed the software activation code and changed my mind.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T053",
+      "query": "Order T-053. Standard return with receipt, unused, 18 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T054",
+      "query": "Order T-054. Regular product arrived damaged; request a return.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T055",
+      "query": "Order T-055. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T056",
+      "query": "Order T-056. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T057",
+      "query": "Order T-057. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T058",
+      "query": "Order T-058. My clearance final-sale purchase was delivered broken. What is the decision?",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T059",
+      "query": "Order T-059. Exchange procedure for unopened purchase with valid receipt within 23 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T060",
+      "query": "Order T-060. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T061",
+      "query": "Order T-061. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T062",
+      "query": "Order T-062. Request repair of a defective product under active warranty.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T063",
+      "query": "Order T-063. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T064",
+      "query": "Order T-064. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T065",
+      "query": "Order T-065. Return unused physical item after 27 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T066",
+      "query": "Order T-066. I have a receipt and want to return an unused purchase delivered 1 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T067",
+      "query": "Order T-067. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T068",
+      "query": "Order T-068. Exchange an unused item delivered 14 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T069",
+      "query": "Order T-069. Damaged shipping packaging and uncertain item condition; what should support decide?",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T070",
+      "query": "Order T-070. Exchange an unused item delivered 3 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T071",
+      "query": "Order T-071. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T072",
+      "query": "Order T-072. Request repair of a defective product under active warranty.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T073",
+      "query": "Order T-073. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T074",
+      "query": "Order T-074. Return unused physical item after 29 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T075",
+      "query": "Order T-075. Regular product arrived damaged; request a return.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T076",
+      "query": "Order T-076. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T077",
+      "query": "Order T-077. Standard return with receipt, unused, 22 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T078",
+      "query": "Order T-078. I have a receipt and want to return an unused purchase delivered 22 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T079",
+      "query": "Order T-079. Unused product delivered 9 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T080",
+      "query": "Order T-080. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T081",
+      "query": "Order T-081. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T082",
+      "query": "Order T-082. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T083",
+      "query": "Order T-083. Final sale, unused and intact, requesting a change-of-mind return.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T084",
+      "query": "Order T-084. Exchange procedure for unopened purchase with valid receipt within 28 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T085",
+      "query": "Order T-085. I lost the receipt and cannot verify my order; standard return within 11 days.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T086",
+      "query": "Order T-086. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T087",
+      "query": "Order T-087. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T088",
+      "query": "Order T-088. Can I return a purchase after 89 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T089",
+      "query": "Order T-089. Exchange procedure for unopened purchase with valid receipt within 27 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T090",
+      "query": "Order T-090. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T091",
+      "query": "Order T-091. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T092",
+      "query": "Order T-092. Original payment refund for unused item within 6 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T093",
+      "query": "Order T-093. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T094",
+      "query": "Order T-094. Return an unused physical item after 15 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T095",
+      "query": "Order T-095. I want an exchange, not a refund; unused item, verified order, 1 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T096",
+      "query": "Order T-096. Return window question: physical item delivered 72 days ago, unused.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T097",
+      "query": "Order T-097. I want an exchange, not a refund; unused item, verified order, 27 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T098",
+      "query": "Order T-098. Return unused physical item after 8 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T099",
+      "query": "Order T-099. My clearance final-sale purchase was delivered broken. What is the decision?",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T100",
+      "query": "Order T-100. Return an unused physical item after 4 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T101",
+      "query": "Order T-101. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T102",
+      "query": "Order T-102. Exchange procedure for unopened purchase with valid receipt within 20 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T103",
+      "query": "Order T-103. I have a receipt and want to return an unused purchase delivered 4 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T104",
+      "query": "Order T-104. Return unused physical item after 2 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T105",
+      "query": "Order T-105. Standard return with receipt, unused, 7 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T106",
+      "query": "Order T-106. Damaged shipping packaging and uncertain item condition; what should support decide?",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T107",
+      "query": "Order T-107. Used item, no defect, customer requests a change-of-mind return.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T108",
+      "query": "Order T-108. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T109",
+      "query": "Order T-109. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T110",
+      "query": "Order T-110. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T111",
+      "query": "Order T-111. Standard return of unused item, receipt available, delivered 65 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T112",
+      "query": "Order T-112. Exchange procedure for unopened purchase with valid receipt within 15 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T113",
+      "query": "Order T-113. Exchange procedure for unopened purchase with valid receipt within 3 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T114",
+      "query": "Order T-114. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T115",
+      "query": "Order T-115. I have a receipt and want to return an unused purchase delivered 14 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T116",
+      "query": "Order T-116. Request refund to original payment method, unopened item, verified order, delivered 28 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T117",
+      "query": "Order T-117. Can I return a purchase after 53 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T118",
+      "query": "Order T-118. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T119",
+      "query": "Order T-119. I redeemed the software activation code and changed my mind.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T120",
+      "query": "Order T-120. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T121",
+      "query": "Order T-121. Request repair of a defective product under active warranty.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T122",
+      "query": "Order T-122. Return an unused physical item after 26 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T123",
+      "query": "Order T-123. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T124",
+      "query": "Order T-124. Return window question: physical item delivered 54 days ago, unused.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T125",
+      "query": "Order T-125. Regular product arrived damaged; request a return.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T126",
+      "query": "Order T-126. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T127",
+      "query": "Order T-127. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T128",
+      "query": "Order T-128. Can I return a purchase after 58 days? It is unused and I have the receipt.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T129",
+      "query": "Order T-129. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T130",
+      "query": "Order T-130. Unused product delivered 22 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T131",
+      "query": "Order T-131. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T132",
+      "query": "Order T-132. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T133",
+      "query": "Order T-133. My clearance final-sale purchase was delivered broken. What is the decision?",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T134",
+      "query": "Order T-134. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T135",
+      "query": "Order T-135. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T136",
+      "query": "Order T-136. Unused product delivered 15 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T137",
+      "query": "Order T-137. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T138",
+      "query": "Order T-138. Used item, no defect, customer requests a change-of-mind return.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T139",
+      "query": "Order T-139. My purchase was delivered defective, what should customer support decide?",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T140",
+      "query": "Order T-140. Original payment refund for unused item within 25 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T141",
+      "query": "Order T-141. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T142",
+      "query": "Order T-142. Return unused physical item after 6 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T143",
+      "query": "Order T-143. Standard return, product unopened, order record verified, 24 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T144",
+      "query": "Order T-144. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T145",
+      "query": "Order T-145. Final sale, unused and intact, requesting a change-of-mind return.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T146",
+      "query": "Order T-146. I lost the receipt and cannot verify my order; standard return within 15 days.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T147",
+      "query": "Order T-147. I have a receipt and want to return an unused purchase delivered 19 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T148",
+      "query": "Order T-148. Original payment refund for unused item within 29 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T149",
+      "query": "Order T-149. My warranty is active and I want the warranty team to repair the product.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T150",
+      "query": "Order T-150. Return window question: physical item delivered 77 days ago, unused.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T151",
+      "query": "Order T-151. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T152",
+      "query": "Order T-152. Return unused physical item after 28 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T153",
+      "query": "Order T-153. Standard return of unused item, receipt available, delivered 76 days ago.",
+      "scenario": "late",
+      "gold": "REJECT",
+      "required": [
+        "R01"
+      ]
+    },
+    {
+      "id": "T154",
+      "query": "Order T-154. I want an exchange, not a refund; unused item, verified order, 29 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T155",
+      "query": "Order T-155. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T156",
+      "query": "Order T-156. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T157",
+      "query": "Order T-157. Request repair of a defective product under active warranty.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T158",
+      "query": "Order T-158. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T159",
+      "query": "Order T-159. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T160",
+      "query": "Order T-160. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T161",
+      "query": "Order T-161. My clearance final-sale purchase was delivered broken. What is the decision?",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T162",
+      "query": "Order T-162. Standard return, product unopened, order record verified, 18 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T163",
+      "query": "Order T-163. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T164",
+      "query": "Order T-164. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T165",
+      "query": "Order T-165. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T166",
+      "query": "Order T-166. Defective product with active warranty; repair claim.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T167",
+      "query": "Order T-167. Original payment refund for unused item within 12 days with receipt.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T168",
+      "query": "Order T-168. Request refund to original payment method, unopened item, verified order, delivered 22 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T169",
+      "query": "Order T-169. Return a used and visibly worn item for change of mind.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T170",
+      "query": "Order T-170. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T171",
+      "query": "Order T-171. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T172",
+      "query": "Order T-172. My warranty is active and I want the warranty team to repair the product.",
+      "scenario": "warranty",
+      "gold": "REVIEW",
+      "required": [
+        "R07"
+      ]
+    },
+    {
+      "id": "T173",
+      "query": "Order T-173. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T174",
+      "query": "Order T-174. Damaged product on delivery, replacement or refund requested.",
+      "scenario": "damage",
+      "gold": "REVIEW",
+      "required": [
+        "R05"
+      ]
+    },
+    {
+      "id": "T175",
+      "query": "Order T-175. Unused product delivered 19 days ago; no proof of purchase or receipt.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T176",
+      "query": "Order T-176. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T177",
+      "query": "Order T-177. Standard return, product unopened, order record verified, 27 days since delivery.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T178",
+      "query": "Order T-178. Exchange an unused item delivered 19 days ago with receipt.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T179",
+      "query": "Order T-179. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T180",
+      "query": "Order T-180. I lost the receipt and cannot verify my order; standard return within 29 days.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T181",
+      "query": "Order T-181. Standard return with receipt, unused, 3 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T182",
+      "query": "Order T-182. A final-sale product arrived defective; requesting a refund or review.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T183",
+      "query": "Order T-183. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T184",
+      "query": "Order T-184. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T185",
+      "query": "Order T-185. Return a final-sale item, no defect, changed my mind.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T186",
+      "query": "Order T-186. Digital goods: downloaded and activated, no defect claim.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T187",
+      "query": "Order T-187. Can I return a clearance final-sale purchase that is not damaged?",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T188",
+      "query": "Order T-188. Return unused physical item after 29 days without receipt or order record.",
+      "scenario": "no_receipt",
+      "gold": "REVIEW",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T189",
+      "query": "Order T-189. I redeemed the software activation code and changed my mind.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T190",
+      "query": "Order T-190. Final-sale item arrived damaged and defective; request return.",
+      "scenario": "final_damage",
+      "gold": "REVIEW",
+      "required": [
+        "R03",
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "T191",
+      "query": "Order T-191. Return a downloaded digital product after activation; no technical defect.",
+      "scenario": "digital",
+      "gold": "REJECT",
+      "required": [
+        "R12"
+      ]
+    },
+    {
+      "id": "T192",
+      "query": "Order T-192. Exchange procedure for unopened purchase with valid receipt within 29 days.",
+      "scenario": "exchange",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R08"
+      ]
+    },
+    {
+      "id": "T193",
+      "query": "Order T-193. Request refund to original payment method, unopened item, verified order, delivered 11 days ago.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T194",
+      "query": "Order T-194. I have worn the product and want a standard return, with receipt.",
+      "scenario": "used",
+      "gold": "REJECT",
+      "required": [
+        "R09"
+      ]
+    },
+    {
+      "id": "T195",
+      "query": "Order T-195. I have a receipt and want to return an unused purchase delivered 11 days ago.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "T196",
+      "query": "Order T-196. Standard return with receipt, unused, 1 days; refund to original payment method.",
+      "scenario": "refund",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02",
+        "R06"
+      ]
+    },
+    {
+      "id": "T197",
+      "query": "Order T-197. Final sale, unused and intact, requesting a change-of-mind return.",
+      "scenario": "final_sale",
+      "gold": "REJECT",
+      "required": [
+        "R03"
+      ]
+    },
+    {
+      "id": "T198",
+      "query": "Order T-198. Shipping packaging arrived damaged; item condition is uncertain.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T199",
+      "query": "Order T-199. The shipment box is crushed; I cannot tell whether the product is damaged.",
+      "scenario": "shipping",
+      "gold": "REVIEW",
+      "required": [
+        "R10"
+      ]
+    },
+    {
+      "id": "T200",
+      "query": "Order T-200. Return an unused physical item after 27 days; receipt available.",
+      "scenario": "standard_ok",
+      "gold": "APPROVE",
+      "required": [
+        "R01",
+        "R02"
+      ]
+    }
+  ]
+}

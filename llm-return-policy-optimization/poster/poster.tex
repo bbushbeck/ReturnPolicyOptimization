@@ -1,0 +1,221 @@
+% ==========================================================
+% TC2038 - Minimalist Final Project Poster Template (HEADERS ONLY)
+% Requires: tec-logo.png in the same folder
+% Compile with: pdflatex tc2038_poster_headers.tex (preferably twice)
+% ==========================================================
+\documentclass[final]{beamer}
+
+% ----------------------------------------------------------
+% Poster size & layout - Full page usage
+% ----------------------------------------------------------
+\usepackage[size=a0,orientation=portrait,scale=1.25]{beamerposter}
+
+% Remove all default margins
+\setbeamersize{text margin left=1.0cm,text margin right=1.0cm}
+
+% ----------------------------------------------------------
+% Packages
+% ----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+ \usepackage{lmodern}
+\usepackage[spanish,english]{babel}
+\selectlanguage{english}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+% ----------------------------------------------------------
+% Formal Color Palette
+% ----------------------------------------------------------
+\definecolor{primary}{RGB}{0,0,0}           % Pure black
+\definecolor{secondary}{RGB}{60,60,60}      % Dark gray
+\definecolor{accent}{RGB}{0,51,102}         % Navy blue
+\definecolor{lightbg}{RGB}{255,255,255}     % Pure white
+\definecolor{border}{RGB}{200,200,200}      % Medium gray border
+
+% ----------------------------------------------------------
+% Beamer Theme Settings
+% ----------------------------------------------------------
+\setbeamercolor{normal text}{fg=primary}
+\setbeamercolor{structure}{fg=primary}
+
+% Minimalist blocks with subtle borders
+\setbeamercolor{block title}{fg=primary,bg=white}
+\setbeamercolor{block body}{fg=primary,bg=white}
+
+% Define VERYHuge so it compiles
+\renewcommand{\VERYHuge}{\fontsize{52}{56}\selectfont}
+
+\setbeamerfont{title}{series=\bfseries,size=\VERYHuge}
+\setbeamerfont{subtitle}{series=\normalfont,size=\large}
+\setbeamerfont{author}{series=\normalfont,size=\normalsize}
+\setbeamerfont{institute}{series=\normalfont,size=\normalsize}
+\setbeamerfont{block title}{series=\bfseries,size=\large}
+\setbeamerfont{block body}{size=\normalsize}
+
+% Custom block template with formal styling - compact
+\setbeamertemplate{block begin}{
+  \vspace{0.4em}
+  \begin{tcolorbox}[
+    colback=white,
+    colframe=border,
+    boxrule=1pt,
+    arc=0mm,
+    left=5mm,
+    right=5mm,
+    top=3mm,
+    bottom=3mm,
+    leftrule=0pt,
+    rightrule=1pt,
+    toprule=0pt,
+    bottomrule=1pt
+  ]
+  {\usebeamerfont{block title}\color{accent}\insertblocktitle}
+  \vspace{0.2em}
+  \par
+}
+\setbeamertemplate{block end}{
+  \end{tcolorbox}
+  \vspace{0.3em}
+}
+
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{
+\vspace{1.0cm}\hspace{1cm}
+\begin{minipage}[c]{0.19\paperwidth}\includegraphics[width=\linewidth]{tec-logo.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.76\paperwidth}\centering
+{\fontsize{58}{65}\selectfont\bfseries\color{accent} Optimización del contexto de LLMs\\ mediante Knapsack adaptativo para devoluciones\par}
+\vspace{0.4cm}{\Large María Fernanda Espinosa Vásquez, Hugo Guajardo González,\\ José Ricardo Alfaro Montelongo y María Fernanda García Bushbeck\par}
+\vspace{0.3cm}{\large TC2038.603 -- Equipo 2 -- Tecnológico de Monterrey -- Ago--Dic 2026\par}
+\end{minipage}\hspace{1cm}\par\vspace{0.6cm}
+\centering\color{border}\rule{0.97\paperwidth}{1pt}\vspace{0.5cm}}
+\setbeamertemplate{footline}{\centering\color{border}\rule{0.97\paperwidth}{1pt}\par\vspace{0.35cm}{\small\color{secondary} TC2038 -- Analysis and Design of Advanced Algorithms\\ School of Engineering and Sciences, Computing Department -- Tecnológico de Monterrey}\vspace{0.5cm}}
+\newcommand{\subhead}[1]{\par\vspace{0.4cm}\textbf{\color{accent}#1}\par\vspace{0.15cm}}
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.325\textwidth}
+\begin{block}{I. Project Overview}
+El envío de un manual completo a un modelo de lenguaje (LLM) para decidir devoluciones incrementa el contexto y puede incluir información irrelevante. Se propone seleccionar evidencia bajo un presupuesto de recursos, conservando condiciones y excepciones necesarias para justificar decisiones de aprobación, rechazo o revisión.
+\subhead{Pregunta de investigación}
+¿Cuánto puede reducir la selección de reglas con Knapsack los tokens de entrada de un LLM para decidir devoluciones, y cómo cambian la exactitud y la completitud de citas frente al manual completo?
+\subhead{Contribución}
+Selección combinatoria mediante programación dinámica, relevancia BM25 independiente de las etiquetas y asignación adaptativa del presupuesto con grupos de reglas dependientes.
+\subhead{Arquitectura}
+\begin{center}
+\fbox{Solicitud + política textual}\par\vspace{0.15cm}$\downarrow$\par\vspace{0.15cm}
+\fbox{Fragmentación + BM25}\par\vspace{0.15cm}$\downarrow$\par\vspace{0.15cm}
+\fbox{Selector + dependencias}\par\vspace{0.15cm}$\downarrow$\par\vspace{0.15cm}
+\fbox{Contexto reducido $\rightarrow$ LLM}\par\vspace{0.15cm}$\downarrow$\par\vspace{0.15cm}
+\fbox{Decisión, citas y justificación}
+\end{center}
+\end{block}
+\begin{block}{II. Objectives}
+\textbf{Objetivo principal:} reducir el contexto de entrada sin comprometer la calidad de las decisiones.
+\subhead{Metas predefinidas en M3}
+\begin{itemize}
+\item Ahorro de tokens reales $\geq 50\%$.
+\item Pérdida de exactitud frente al manual completo $\leq 2$ puntos porcentuales.
+\item Completitud $\geq 95\%$ y excepciones completas $=100\%$ (medir evidencia y citas por separado).
+\item Cuantificar la estabilidad entre repeticiones con configuración fija.
+\end{itemize}
+Las metas de calidad generativa se deben verificar con un LLM; no se deducen de la selección de evidencia.
+\end{block}
+\begin{block}{III. Problem Statement}
+\textbf{Entrada:} consulta $q$, $n$ reglas, costos $c_i>0$, relevancias $r_i\geq0$ y presupuesto $B$.
+
+\textbf{Salida:} subconjunto de reglas y contexto para el LLM.
+\subhead{M1: Knapsack 0/1}
+\[\max_{x}\sum_{i=1}^{n}r_i x_i\]
+\[\sum_{i=1}^{n}c_i x_i\leq B,\quad x_i\in\{0,1\}.\]
+\subhead{M3: mínimo costo con relevancia objetivo}
+\[\min_x\sum_i c_ix_i\quad\text{s.a.}\quad\sum_i r_i x_i\geq R(q)\]
+\[x_i\leq x_k\quad\forall(i,k)\in D.\]
+$D$ representa dependencias. Se agrupan conservadoramente reglas relacionadas en paquetes disjuntos. El umbral $R(q)=\lceil\alpha\sum_i r_i\rceil$ se calibra en desarrollo y no usa etiquetas en inferencia.
+\subhead{Comparación del costo léxico}
+\begin{center}\includegraphics[width=0.82\linewidth]{context.pdf}\end{center}
+\end{block}
+\end{column}
+\begin{column}{0.325\textwidth}
+\begin{block}{IV. Algorithm Design}
+\subhead{Tema 1. Recuperación y ranking con BM25}
+BM25 con $k_1=1.2$, $b=0.75$ sobre textos de política; puntuación entera redondeada a escala 1000. Los costos del piloto cuentan palabras y puntuación; no son tokens de un modelo.
+\subhead{Tema 2. Knapsack 0/1 con programación dinámica}
+Sea $F[i,b]$ la mayor relevancia de los primeros $i$ elementos que caben en $b$ unidades.
+\[F[i,b]=\begin{cases}F[i-1,b],&c_i>b,\\\max(F[i-1,b],r_i+F[i-1,b-c_i]),&c_i\leq b.\end{cases}\]
+$F[0,b]=0$. La recurrencia considera exhaustivamente incluir o excluir el elemento actual; por inducción obtiene el óptimo aditivo.
+\subhead{Pseudocódigo (M3)}
+\begin{enumerate}
+\item Fragmentar política y calcular costo y BM25 de cada regla.
+\item Agrupar dependencias; sumar costos y puntuaciones de cada paquete.
+\item Llenar tabla DP hasta el costo total $T$ de la política.
+\item Buscar el menor $b$ con $F[m,b]\geq R(q)$.
+\item Reconstruir paquetes seleccionados y expandir sus reglas.
+\item Si no hay señal léxica, usar el manual completo.
+\end{enumerate}
+\textbf{Garantía:} mínimo costo exacto para el modelo de paquetes disjuntos y el umbral aditivo; no garantiza calidad semántica ni optimalidad para precedencias arbitrarias. Desempate y orden fijos.
+\subhead{Ablación de dependencias}
+Sin grupos: cobertura 95.83\%, excepciones 76.47\%, costo medio 254.25. Con grupos: 100\%, 100\%, 285.87. El costo adicional protege reglas relacionadas en el banco de prueba.
+\end{block}
+\begin{block}{V. Complexity Analysis}
+\begin{center}
+\begin{tabular}{lll}\toprule
+Método & Tiempo & Espacio adicional\\\midrule
+Top-k / Greedy & $O(n\log n)$ & $O(n)$\\
+Knapsack fijo & $O(nB)$ & $O(nB)$\\
+Adaptativo & $O(mT+n)$ & $O(mT+n)$\\\bottomrule
+\end{tabular}
+\end{center}
+$n$: reglas; $m$: paquetes; $T$: costo total. DP es pseudopolinomial. Se conserva la tabla para reconstrucción; el valor óptimo solamente admite memoria lineal. Costos de BM25 e inferencia excluidos de estas cotas de selección.
+\begin{center}\includegraphics[width=0.96\linewidth]{scaling.pdf}\end{center}
+\textbf{Escalabilidad:} instancias sintéticas de 16--256 reglas y 128--1024 unidades, tres ensayos por configuración. Con 256 reglas y $B=1024$, Knapsack tarda aproximadamente 35 ms y utiliza 4.2 MiB de asignaciones Python del selector. No se utiliza HPC.
+\end{block}
+\begin{block}{VIII. References}
+{\small [1] Lewis et al., Retrieval-Augmented Generation, NeurIPS, 2020.\\[0.15cm]
+[2] Robertson y Zaragoza, BM25 and Beyond, FnT IR, 2009.\\[0.15cm]
+[3] Kellerer et al., \textit{Knapsack Problems}, Springer, 2004.\\[0.15cm]
+[4] Liang et al., Holistic Evaluation of Language Models, TMLR, 2023.}
+\vspace{0.3cm}
+\begin{minipage}[c]{0.2\linewidth}\includegraphics[width=\linewidth]{repo-qr.png}\end{minipage}\hfill\begin{minipage}[c]{0.76\linewidth}\textbf{Repositorio del equipo}\\\small\url{https://github.com/bbushbeck/ReturnPolicyOptimization}\\ Código y trazas de M4 en el paquete de entrega.\end{minipage}
+\end{block}
+\end{column}
+\begin{column}{0.325\textwidth}
+\begin{block}{VI. Experimental Results}
+\subhead{Protocolo M4: selector}
+16 reglas textuales sintéticas; 48 casos de desarrollo para fijar $\alpha=0.75$ y 200 casos de prueba estratificados por 12 escenarios; tres repeticiones por método (3000 selecciones). Presupuesto fijo $B=292$; manual sin límite y método adaptativo con presupuesto variable. Python 3.13; semilla fija; mismas consultas y política. Las consultas reutilizan familias de plantillas, por lo que no equivalen a 200 casos reales independientes.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Método & Ahorro & Cobertura & Excep.\\\midrule
+Manual & 0.0\% &100.0\%&100.0\%\\
+Top-k &52.25\%&98.50\%&76.47\%\\
+Greedy &51.63\%&96.00\%&76.47\%\\
+Knapsack &51.26\%&99.33\%&76.47\%\\
+Adaptativo &51.13\%&100.0\%&100.0\%\\\bottomrule
+\end{tabular}
+\end{center}
+Ahorro en unidades léxicas, cobertura de reglas requeridas y proporción de casos de excepción con evidencia completa. Consistencia del selector: 100\% en todos los métodos. No son métricas de exactitud del LLM.
+\subhead{Evaluación de generación}
+\input{llm_results.tex}
+\subhead{Diagnóstico de errores}
+9/180 respuestas inválidas: todas truncadas al límite de 128 tokens. Ningún método emitió APPROVE en los tres casos de aprobación. En T001, el adaptativo incluyó R03, R04 y R05, pero omitió citar R04 en las tres repeticiones.
+\end{block}
+\begin{block}{VII. Conclusions}
+\textbf{Knapsack fijo: 42.59\% de ahorro en tokens de entrada}, 55.56\% de exactitud (+13.89 pp frente al manual) y la mayor completitud de citas (91.67\%). El adaptativo conservó 100\% de la evidencia del selector y ahorró 41.48\% de tokens de entrada. Top-k obtuvo la mayor exactitud (58.33\%). Ningún método alcanzó 95\% de completitud de citas.
+\subhead{¿Por qué no se alcanzó el 50\%?}
+Hipótesis: las instrucciones fijas del prompt ocupan tokens aunque se reduzca la política. Los paquetes conservadores del adaptativo retienen reglas vinculadas y limitan el recorte. Además, el piloto mide unidades léxicas en 200 casos y la evaluación generativa mide tokens del prompt completo en 12 casos. El experimento no aisló el efecto de estos factores.
+\subhead{Trabajo futuro}
+Medir por separado los tokens de instrucciones y de política sobre las mismas consultas, probar costos del tokenizador y agrupaciones menos restrictivas, validar el formato de salida y la completitud de citas en políticas reales.
+\end{block}
+
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}
